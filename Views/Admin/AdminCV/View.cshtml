@@ -1,0 +1,227 @@
+﻿@model CVBuilder.Models.ViewModels.CvPreviewViewModel
+
+@{
+    ViewData["Title"] = "Admin - View CV";
+}
+
+<link rel="stylesheet" href="~/css/admin-cv.css" />
+
+
+<div class="admin-cv-page">
+    <div class="admin-cv-card">
+
+        <!-- ================= HEADER ================= -->
+        <div class="cv-header">
+            @if (Model.PersonalDetails != null)
+            {
+                <h1>@Model.PersonalDetails.FullName</h1>
+                <p>
+                    @Model.PersonalDetails.Email ·
+                    @Model.PersonalDetails.Phone ·
+                    @Model.PersonalDetails.Address
+                </p>
+
+                @if (Model.CanEdit)
+                {
+                    <div class="cv-actions">
+                        <a asp-controller="AdminPersonalDetails"
+                           asp-action="Edit"
+                           asp-route-id="@Model.PersonalDetails.Id">
+                            Edit Personal Details
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+
+        <!-- ================= PROFILE SUMMARY ================= -->
+        @if (!string.IsNullOrWhiteSpace(Model.PersonalDetails?.ProfileSummary))
+        {
+            <div class="cv-section">
+                <h3 class="section-title">Profile Summary</h3>
+                <p class="section-text">
+                    @Model.PersonalDetails.ProfileSummary
+                </p>
+            </div>
+        }
+
+        <!-- ================= EXPERIENCE ================= -->
+        <div class="cv-section">
+            <h2>Experience</h2>
+
+            @if (Model.CanEdit)
+            {
+                <a asp-controller="AdminExperience"
+                   asp-action="Create"
+                   asp-route-cvId="@Model.CVId">+ Add Experience</a>
+            }
+
+            @foreach (var exp in Model.Experiences)
+            {
+                <div class="cv-item">
+                    <strong>@exp.Role</strong> — @exp.Company
+                    <div>@exp.StartYear - @exp.EndYear</div>
+                    <div>@exp.Description</div>
+
+                    @if (Model.CanEdit || Model.CanDelete)
+                    {
+                        <div class="cv-actions">
+
+                            @if (Model.CanEdit)
+                            {
+                                <a asp-controller="AdminExperience"
+                                   asp-action="Edit"
+                                   asp-route-id="@exp.Id">Edit</a>
+                            }
+
+                            @if (Model.CanDelete)
+                            {
+                                <form asp-controller="AdminExperience"
+                                      asp-action="Delete"
+                                      method="post"
+                                      style="display:inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@exp.Id" />
+                                    <button type="submit" class="link-danger">Delete</button>
+                                </form>
+                            }
+
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- ================= EDUCATION ================= -->
+        <div class="cv-section">
+            <h2>Education</h2>
+
+            @if (Model.CanEdit)
+            {
+                <a asp-controller="AdminEducation"
+                   asp-action="Create"
+                   asp-route-cvId="@Model.CVId">+ Add Education</a>
+            }
+
+            @foreach (var edu in Model.Educations)
+            {
+                <div class="cv-item">
+                    <strong>@edu.Degree</strong> — @edu.Institute
+                    <div>@edu.StartYear - @edu.EndYear</div>
+
+                    @if (Model.CanEdit || Model.CanDelete)
+                    {
+                        <div class="cv-actions">
+
+                            @if (Model.CanEdit)
+                            {
+                                <a asp-controller="AdminEducation"
+                                   asp-action="Edit"
+                                   asp-route-id="@edu.Id">Edit</a>
+                            }
+
+                            @if (Model.CanDelete)
+                            {
+                                <form asp-controller="AdminEducation"
+                                      asp-action="Delete"
+                                      method="post"
+                                      style="display:inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@edu.Id" />
+                                    <button type="submit" class="link-danger">Delete</button>
+                                </form>
+                            }
+
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- ================= SKILLS ================= -->
+        <div class="cv-section">
+            <h2>Skills</h2>
+
+            @if (Model.CanEdit)
+            {
+                <a asp-controller="AdminSkills"
+                   asp-action="Create"
+                   asp-route-cvId="@Model.CVId">+ Add Skill</a>
+            }
+
+            <div class="skill-list">
+                @foreach (var skill in Model.Skills)
+                {
+                    <div class="skill-chip">
+                        @skill.SkillName
+
+                        @if (Model.CanDelete)
+                        {
+                            <form asp-controller="AdminSkills"
+                                  asp-action="Delete"
+                                  method="post"
+                                  style="display:inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@skill.Id" />
+                                <button type="submit" class="link-danger">×</button>
+                            </form>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- ================= PROJECTS ================= -->
+        <div class="cv-section">
+            <h2>Projects</h2>
+
+            @if (Model.CanEdit)
+            {
+                <a asp-controller="AdminProjects"
+                   asp-action="Create"
+                   asp-route-cvId="@Model.CVId">+ Add Project</a>
+            }
+
+            @foreach (var project in Model.Projects)
+            {
+                <div class="cv-item">
+                    <strong>@project.Title</strong>
+
+                    @if (!string.IsNullOrEmpty(project.TechStack))
+                    {
+                        <div>Tech: @project.TechStack</div>
+                    }
+
+                    <div>@project.Description</div>
+
+                    @if (Model.CanEdit || Model.CanDelete)
+                    {
+                        <div class="cv-actions">
+
+                            @if (Model.CanEdit)
+                            {
+                                <a asp-controller="AdminProjects"
+                                   asp-action="Edit"
+                                   asp-route-id="@project.Id">Edit</a>
+                            }
+
+                            @if (Model.CanDelete)
+                            {
+                                <form asp-controller="AdminProjects"
+                                      asp-action="Delete"
+                                      method="post"
+                                      style="display:inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@project.Id" />
+                                    <button type="submit" class="link-danger">Delete</button>
+                                </form>
+                            }
+
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

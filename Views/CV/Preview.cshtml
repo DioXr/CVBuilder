@@ -1,0 +1,272 @@
+﻿@model CVBuilder.Models.ViewModels.CvPreviewViewModel
+
+<div class="cv-container">
+
+    <!-- HEADER -->
+    <div class="cv-header" id="personal-section">
+
+        <div id="personal-content">
+            @if (Model.PersonalDetails != null)
+            {
+                <h1>
+                    @Model.PersonalDetails.FullName
+                    <a href="javascript:void(0)"
+                       onclick="openEdit('personal', 0)"
+                       style="font-size:14px; margin-left:10px;">
+                        Edit
+                    </a>
+                </h1>
+
+                <p>
+                    @Model.PersonalDetails.Email |
+                    @Model.PersonalDetails.Phone
+                </p>
+                <p>@Model.PersonalDetails.Address</p>
+            }
+            else
+            {
+                <h1>Your Name</h1>
+                <p>
+                    <a href="javascript:void(0)"
+                       onclick="openEdit('personal', 0)">
+                        Add personal details
+                    </a>
+                </p>
+            }
+        </div>
+
+        <div style="text-align:right; margin-bottom:16px;">
+            <button onclick="window.print()" class="btn-secondary">
+                Print / Download PDF
+            </button>
+        </div>
+
+
+        <!-- INLINE FORM (THIS MUST EXIST) -->
+        <div id="personal-form" class="inline-form hidden"></div>
+    </div>
+
+
+
+    <!---->
+    @if (Model.PersonalDetails?.ProfileSummary != null)
+    {
+        <div class="cv-section">
+            <h2>Profile Summary</h2>
+            <p>@Model.PersonalDetails.ProfileSummary</p>
+        </div>
+    }
+
+
+    <!-- EXPERIENCE -->
+<div class="cv-section" id="experience-section">
+
+    <h2>
+        Experience
+        <a href="javascript:void(0)" onclick="openAdd('experience')">+ Add</a>
+    </h2>
+
+    <div id="experience-content">
+        @if (Model.Experiences.Any())
+        {
+            @foreach (var exp in Model.Experiences)
+            {
+                <div class="cv-item">
+                    <div class="cv-item-title">@exp.Role</div>
+                    <div class="cv-item-sub">
+                        @exp.Company (@exp.StartYear - @exp.EndYear)
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(exp.Description))
+                    {
+                        <p>@exp.Description</p>
+                    }
+
+                    <div class="cv-actions">
+                        <a href="javascript:void(0)" onclick="openEdit('experience', @exp.Id)">Edit</a>
+                        <a asp-controller="Experience" asp-action="Delete" asp-route-id="@exp.Id">Delete</a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="empty-text">
+                No experience added.
+                <a href="javascript:void(0)" onclick="openAdd('experience')">Add your first role</a>
+            </p>
+        }
+    </div>
+
+    <div id="experience-form" class="inline-form hidden"></div>
+</div>
+
+
+    <!-- EDUCATION -->
+    <div class="cv-section" id="education-section">
+
+        <h2>
+            Education
+            <a href="javascript:void(0)" onclick="openAdd('education')">+ Add</a>
+        </h2>
+
+        <!-- LIST -->
+        <div id="education-content">
+            @if (Model.Educations.Any())
+            {
+                @foreach (var edu in Model.Educations)
+                {
+                    <div class="cv-item">
+                        <div class="cv-item-title">@edu.Degree</div>
+                        <div class="cv-item-sub">
+                            @edu.Institute (@edu.StartYear - @edu.EndYear)
+                        </div>
+
+                        <div class="cv-actions">
+                            <a href="javascript:void(0)"
+                               onclick="openEdit('education', @edu.Id)">
+                                Edit
+                            </a>
+                            <a asp-controller="Education"
+                               asp-action="Delete"
+                               asp-route-id="@edu.Id">
+                                Delete
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="empty-text">
+                    No education added yet.
+                    <a href="javascript:void(0)" onclick="openAdd('education')">
+                        Add your first education
+                    </a>
+                </p>
+            }
+        </div>
+
+        <!-- INLINE FORM -->
+        <div id="education-form" class="inline-form hidden"></div>
+
+    </div>
+
+
+    <!-- SKILLS -->
+    <div class="cv-section" id="skills-section">
+
+        <h2>
+            Skills
+            <a href="javascript:void(0)"
+               onclick="openAdd('skills')">+ Add</a>
+        </h2>
+
+        <div id="skills-content">
+            @if (Model.Skills.Any())
+            {
+                <ul>
+                    @foreach (var skill in Model.Skills)
+                    {
+                        <li>
+                            @skill.SkillName
+                            <span class="cv-actions">
+                                <a href="javascript:void(0)"
+                                   onclick="openEdit('skills', @skill.Id)">
+                                    Edit
+                                </a>
+                                <a asp-controller="Skills"
+                                   asp-action="Delete"
+                                   asp-route-id="@skill.Id">
+                                    Delete
+                                </a>
+                            </span>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="empty-text">
+                    No skills added.
+                    <a href="javascript:void(0)"
+                       onclick="openAdd('skills')">
+                        Add your first skill
+                    </a>
+                </p>
+            }
+        </div>
+
+        <div id="skills-form"
+             class="inline-form hidden"></div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="cv-section" id="projects-section">
+
+        <h2>
+            Projects
+            <a href="javascript:void(0)" onclick="openAdd('projects')">+ Add</a>
+        </h2>
+
+        <div id="projects-content">
+            @if (Model.Projects.Any())
+            {
+                @foreach (var project in Model.Projects)
+                {
+                    <div class="cv-item">
+                        <div class="cv-item-title">@project.Title</div>
+
+                        @if (!string.IsNullOrEmpty(project.TechStack))
+                        {
+                            <div class="cv-item-sub">
+                                Tech: @project.TechStack
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(project.Description))
+                        {
+                            <p>@project.Description</p>
+                        }
+
+                        @if (!string.IsNullOrEmpty(project.ProjectLink))
+                        {
+                            <p>
+                                <a href="@project.ProjectLink" target="_blank">
+                                    View Project
+                                </a>
+                            </p>
+                        }
+
+                        <div class="cv-actions">
+                            <a href="javascript:void(0)"
+                               onclick="openEdit('projects', @project.Id)">
+                                Edit
+                            </a>
+                            <a asp-controller="Projects"
+                               asp-action="Delete"
+                               asp-route-id="@project.Id">
+                                Delete
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="empty-text">
+                    No projects added.
+                    <a href="javascript:void(0)" onclick="openAdd('projects')">
+                        Add your first project
+                    </a>
+                </p>
+            }
+        </div>
+
+        <div id="projects-form" class="inline-form hidden"></div>
+    </div>
+
+
+
+
+</div>

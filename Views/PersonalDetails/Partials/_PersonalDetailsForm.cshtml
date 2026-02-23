@@ -1,0 +1,44 @@
+﻿@{
+    Layout = null;
+}
+
+@model CVBuilder.Models.PersonalDetails
+
+<form method="post"
+      action="@ViewBag.FormAction"
+      onsubmit="submitInlineForm(event)">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Full Name</label>
+        <input asp-for="FullName" />
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+
+    <div class="form-group">
+        <label>Phone</label>
+        <input asp-for="Phone" />
+    </div>
+
+    <div class="form-group">
+        <label>Address</label>
+        <textarea asp-for="Address"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Profile Summary</label>
+        <textarea asp-for="ProfileSummary"
+                  placeholder="Brief summary about yourself"></textarea>
+    </div>
+
+    <button class="btn-primary">Save</button>
+    <button type="button"
+            onclick="closeInlineForm('personal')"
+            class="btn-secondary">
+        Cancel
+    </button>
+</form>

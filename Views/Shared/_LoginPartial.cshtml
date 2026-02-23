@@ -1,0 +1,27 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    <form asp-area="Identity"
+          asp-page="/Account/Logout"
+          method="post">
+        <button type="submit" class="nav-link btn btn-link">
+            Logout
+        </button>
+    </form>
+}
+else
+{   <li>
+    <a class="nav-link text-dark"
+       asp-area="Identity"
+       asp-page="/Account/Login">
+        Login
+    </a>
+
+    <a class="nav-link text-dark"
+       asp-area="Identity"
+       asp-page="/Account/Register">
+        Register
+    </a>
+    </li>
+}

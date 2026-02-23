@@ -1,0 +1,37 @@
+﻿@model CVBuilder.Models.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="admin-page">
+    <div class="admin-card">
+
+        <h1 class="page-title">Admin Dashboard</h1>
+        <p class="page-subtitle">
+            Platform overview
+        </p>
+
+        <div class="stats-grid">
+
+
+            <div class="stat-box">
+                <span class="stat-number">@Model.TotalUsers</span>
+                <span class="stat-label">Total Users</span>
+            </div>
+
+
+            <div class="stat-box">
+                <span class="stat-number">@Model.TotalCVs</span>
+                <span class="stat-label">CVs Created</span>
+            </div>
+
+        </div>
+
+        <div class="admin-actions">
+            <a asp-controller="Admin" asp-action="Users" class="btn-primary">
+                View Users
+            </a>
+        </div>
+
+    </div>
+</div>

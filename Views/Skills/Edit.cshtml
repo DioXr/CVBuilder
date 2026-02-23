@@ -1,0 +1,17 @@
+﻿@model CVBuilder.Models.Skill
+
+<h2>Skill</h2>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>Skill</label><br />
+        <input asp-for="SkillName" />
+        <span asp-validation-for="SkillName" style="color:red"></span>
+    </div>
+
+    <br />
+    <button type="submit">Save</button>
+</form>

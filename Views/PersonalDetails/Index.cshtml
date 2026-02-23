@@ -1,0 +1,43 @@
+﻿@model CVBuilder.Models.PersonalDetails
+
+<h2>Personal Details</h2>
+
+<form asp-action="Index" method="post">
+    @Html.AntiForgeryToken()
+
+    <!-- IMPORTANT: Needed for updates -->
+    <input type="hidden" asp-for="Id" />
+
+    <!-- Validation summary -->
+    <div asp-validation-summary="All" style="color:red"></div>
+
+    <div>
+        <label>Full Name</label><br />
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Email</label><br />
+        <input asp-for="Email" />
+    </div>
+
+    <div>
+        <label>Phone</label><br />
+        <input asp-for="Phone" />
+    </div>
+
+    <div>
+        <label>Address</label><br />
+        <textarea asp-for="Address"></textarea>
+    </div>
+
+    <div>
+        <label>Profile Summary</label><br />
+        <textarea asp-for="ProfileSummary" rows="4" placeholder="Brief summary about yourself..."></textarea>
+    </div>
+
+
+    <br />
+    <button type="submit">Save</button>
+</form>

@@ -1,0 +1,39 @@
+﻿@model CVBuilder.Models.Experience
+
+<form method="post" action="/Experience/Create">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Role</label>
+        <input asp-for="Role" required />
+    </div>
+
+    <div class="form-group">
+        <label>Company</label>
+        <input asp-for="Company" required />
+    </div>
+
+    <div class="form-group">
+        <label>Start Year</label>
+        <input asp-for="StartYear" />
+    </div>
+
+    <div class="form-group">
+        <label>End Year</label>
+        <input asp-for="EndYear" />
+    </div>
+
+    <div class="form-group">
+        <label>Description</label>
+        <textarea asp-for="Description" rows="4"></textarea>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">Save</button>
+        <button type="button"
+                class="btn-secondary"
+                onclick="closeInlineForm('experience')">
+            Cancel
+        </button>
+    </div>
+</form>

@@ -1,0 +1,38 @@
+﻿@model CVBuilder.Models.Experience
+
+<h3>Add Experience</h3>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="CVId" />
+
+    <div class="mb-3">
+        <label asp-for="Role" class="form-label"></label>
+        <input asp-for="Role" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Company" class="form-label"></label>
+        <input asp-for="Company" class="form-control" />
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <label asp-for="StartYear" class="form-label"></label>
+            <input asp-for="StartYear" class="form-control" />
+        </div>
+        <div class="col">
+            <label asp-for="EndYear" class="form-label"></label>
+            <input asp-for="EndYear" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mb-3 mt-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-controller="AdminCV" asp-action="View"  class="btn btn-secondary">Cancel</a>
+</form>

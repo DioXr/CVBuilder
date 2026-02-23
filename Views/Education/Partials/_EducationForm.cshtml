@@ -1,0 +1,42 @@
+﻿@{
+    Layout = null;
+}
+@model CVBuilder.Models.Education
+
+<form method="post"
+      action="@ViewBag.FormAction"
+      onsubmit="submitInlineForm(event)">
+    @Html.AntiForgeryToken()
+
+    @if (Model?.Id > 0)
+    {
+        <input type="hidden" name="Id" value="@Model.Id" />
+    }
+
+    <div class="form-group">
+        <label>Degree</label>
+        <input name="Degree" value="@Model?.Degree" required />
+    </div>
+
+    <div class="form-group">
+        <label>Institute</label>
+        <input name="Institute" value="@Model?.Institute" required />
+    </div>
+
+    <div class="form-group">
+        <label>Start Year</label>
+        <input name="StartYear" value="@Model?.StartYear" />
+    </div>
+
+    <div class="form-group">
+        <label>End Year</label>
+        <input name="EndYear" value="@Model?.EndYear" />
+    </div>
+
+    <button class="btn-primary">Save</button>
+    <button type="button"
+            onclick="closeInlineForm('education')"
+            class="btn-secondary">
+        Cancel
+    </button>
+</form>

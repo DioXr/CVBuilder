@@ -1,0 +1,30 @@
+﻿@{
+    Layout = null;
+}
+
+@model CVBuilder.Models.Skill
+
+<form method="post"
+      action="@ViewBag.FormAction"
+      onsubmit="submitInlineForm(window.event)">
+    @Html.AntiForgeryToken()
+
+    @if (Model?.Id > 0)
+    {
+        <input type="hidden" name="Id" value="@Model.Id" />
+    }
+
+    <div class="form-group">
+        <label>Skill</label>
+        <input name="SkillName"
+               value="@Model?.SkillName"
+               required />
+    </div>
+
+    <button class="btn-primary">Save</button>
+    <button type="button"
+            onclick="closeInlineForm('skills')"
+            class="btn-secondary">
+        Cancel
+    </button>
+</form>

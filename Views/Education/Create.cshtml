@@ -1,0 +1,33 @@
+﻿@model CVBuilder.Models.Education
+
+<form asp-action="Create" method="post"
+      onsubmit="submitInlineForm(event)">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Degree</label>
+        <input asp-for="Degree" />
+    </div>
+
+    <div class="form-group">
+        <label>Institute</label>
+        <input asp-for="Institute" />
+    </div>
+
+    <div class="form-group">
+        <label>Start Year</label>
+        <input name="StartYear" />
+    </div>
+
+    <div class="form-group">
+        <label>End Year</label>
+        <input name="EndYear" />
+    </div>
+
+    <button class="btn-primary">Save</button>
+    <button type="button"
+            onclick="location.reload()"
+            class="btn-secondary">
+        Cancel
+    </button>
+</form>

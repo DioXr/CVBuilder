@@ -1,0 +1,18 @@
+﻿@model CVBuilder.Models.Skill
+
+<h3>Edit Skill</h3>
+
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="CVId" />
+
+    <div class="mb-3">
+        <label asp-for="SkillName" class="form-label"></label>
+        <input asp-for="SkillName" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-controller="AdminCV" asp-action="View" class="btn btn-secondary">Cancel</a>
+</form>

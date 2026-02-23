@@ -1,0 +1,19 @@
+﻿@model List<CVBuilder.Models.Education>
+
+<h2>Education</h2>
+
+<a asp-action="Create">+ Add Education</a>
+
+<ul>
+    @foreach (var edu in Model)
+    {
+        <li>
+            <strong>@edu.Degree</strong> — @edu.Institute
+            (@edu.StartYear - @edu.EndYear)
+            |
+            <a asp-action="Edit" asp-route-id="@edu.Id">Edit</a>
+            |
+            <a asp-action="Delete" asp-route-id="@edu.Id">Delete</a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,32 @@
+﻿<div class="container">
+    <div class="page-card" style="max-width:720px; text-align:center;">
+
+        <h1 class="page-title">
+            Build a professional CV,<br />
+            without the headache
+        </h1>
+
+        <p style="font-size:16px; margin:20px 0 30px;">
+            Create, edit and manage your CV with a clean,
+            modern builder designed for students and developers.
+        </p>
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <a class="btn btn-primary btn-lg"
+               asp-controller="CV"
+               asp-action="Preview">
+                Go to My CV
+            </a>
+        }
+        else
+        {
+            <a class="btn btn-primary btn-lg"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+                Get Started Free
+            </a>
+        }
+
+    </div>
+</div>

@@ -1,0 +1,54 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-page">
+    <div class="auth-card">
+
+        <h1>Create your account ✨</h1>
+        <p class="auth-subtext">Start building your professional CV</p>
+
+        <form method="post">
+
+            <div asp-validation-summary="ModelOnly" class="validation-error"></div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label asp-for="Input.Email"></label>
+                <input asp-for="Input.Email" autocomplete="username" />
+                <span asp-validation-for="Input.Email" class="validation-error"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label asp-for="Input.Password"></label>
+                <input asp-for="Input.Password" autocomplete="new-password" />
+                <span asp-validation-for="Input.Password" class="validation-error"></span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label asp-for="Input.ConfirmPassword"></label>
+                <input asp-for="Input.ConfirmPassword" autocomplete="new-password" />
+                <span asp-validation-for="Input.ConfirmPassword" class="validation-error"></span>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-primary">
+                Create account
+            </button>
+
+            <div class="auth-links">
+                <a asp-page="./Login">Already have an account? Log in</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
