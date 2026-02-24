@@ -174,3 +174,36 @@
         font-size: 30px;
     }
 }
+
+.cv-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+}
+
+.cv-container.template-classic .cv-header {
+    text-align: left;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 16px;
+}
+
+.cv-container.template-classic .cv-section h2 {
+    color: #0f172a;
+    border-left-color: #334155;
+}
+
+.cv-container.template-minimal {
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 20px;
+}
+
+.cv-container.template-minimal .cv-section h2 {
+    border-left: none;
+    padding-left: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+    color: #334155;
+}

@@ -1,7 +1,37 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+@model CVBuilder.Models.ViewModels.DashboardViewModel
+
 @{
+    ViewData["Title"] = "Dashboard";
 }
-<h2>Dashboard</h2>
-<p>Your CV is ready.</p>
+
+<div class="dashboard-page">
+    <div class="dashboard-header">
+        <h1>Choose a CV template</h1>
+        <p>Select a template and start building your CV with that style.</p>
+    </div>
+
+    <div class="template-grid">
+        @foreach (var template in Model.Templates)
+        {
+            var isSelected = template.Key == Model.SelectedTemplate;
+            <form asp-action="SelectTemplate" method="post" class="template-card @(isSelected ? "is-selected" : "")">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="templateName" value="@template.Key" />
+
+                <div class="template-card-top">
+                    <h3>@template.Name</h3>
+                    @if (isSelected)
+                    {
+                        <span class="selected-badge">Current</span>
+                    }
+                </div>
+
+                <p>@template.Description</p>
+
+                <button type="submit" class="btn btn-primary">
+                    @(isSelected ? "Use this template" : "Create CV with this template")
+                </button>
+            </form>
+        }
+    </div>
+</div>

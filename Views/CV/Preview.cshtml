@@ -1,6 +1,9 @@
 ﻿@model CVBuilder.Models.ViewModels.CvPreviewViewModel
 
-<div class="cv-container">
+<div class="cv-container template-@Model.TemplateName">
+    <div class="cv-toolbar">
+        <a class="btn btn-sm btn-outline-secondary" asp-controller="Dashboard" asp-action="Index">Change template</a>
+    </div>
 
     <!-- HEADER -->
     <div class="cv-header" id="personal-section">
