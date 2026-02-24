@@ -19,21 +19,36 @@ namespace CVBuilder.Controllers
             _userManager = userManager;
         }
 
+        protected CV EnsureUserCv(string? templateName = null)
+        {
+            var userId = _userManager.GetUserId(User);
+            var cv = _context.CVs.FirstOrDefault(c => c.UserId == userId);
+
+            if (cv == null)
+            {
+                cv = new CV
+                {
+                    UserId = userId,
+                    TemplateName = string.IsNullOrWhiteSpace(templateName) ? "modern" : templateName
+                };
+
+                _context.CVs.Add(cv);
+                _context.SaveChanges();
+            }
+            else if (!string.IsNullOrWhiteSpace(templateName) && cv.TemplateName != templateName)
+            {
+                cv.TemplateName = templateName;
+                _context.SaveChanges();
+            }
+
+            return cv;
+        }
+
         public override void OnActionExecuting(ActionExecutingContext context)
         {
             if (User.Identity?.IsAuthenticated == true)
             {
-                var userId = _userManager.GetUserId(User);
-
-                var cv = _context.CVs.FirstOrDefault(c => c.UserId == userId);
-                if (cv == null)
-                {
-                    _context.CVs.Add(new CV
-                    {
-                        UserId = userId
-                    });
-                    _context.SaveChanges();
-                }
+                EnsureUserCv();
             }
 
             base.OnActionExecuting(context);

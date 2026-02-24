@@ -8,6 +8,8 @@ public class CV
 
     public ApplicationUser User { get; set; }
 
+    public string TemplateName { get; set; } = "modern";
+
     public ICollection<Experience> Experiences { get; set; } = new List<Experience>();
     public ICollection<Project> Projects { get; set; } = new List<Project>();
     public ICollection<Education> Educations { get; set; } = new List<Education>();

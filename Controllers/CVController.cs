@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using CVBuilder.Models.ViewModels;
 
-
 namespace CVBuilder.Controllers
 {
     [Authorize]
@@ -20,12 +19,12 @@ namespace CVBuilder.Controllers
 
         public IActionResult Preview()
         {
-            var userId = _userManager.GetUserId(User);
-
-            var cv = _context.CVs.First(c => c.UserId == userId);
+            var cv = EnsureUserCv();
 
             var model = new CvPreviewViewModel
             {
+                CVId = cv.Id,
+                TemplateName = cv.TemplateName,
                 PersonalDetails = _context.PersonalDetails
                     .FirstOrDefault(p => p.CVId == cv.Id),
 
@@ -38,15 +37,14 @@ namespace CVBuilder.Controllers
                     .ToList(),
 
                 Experiences = _context.Experiences
-        .Where(e => e.CVId == cv.Id)
-        .ToList(),
-            
+                    .Where(e => e.CVId == cv.Id)
+                    .ToList(),
 
-            Projects = _context.Projects
-    .Where(p => p.CVId == cv.Id)
-    .ToList()
-
+                Projects = _context.Projects
+                    .Where(p => p.CVId == cv.Id)
+                    .ToList()
             };
+
             return View(model);
         }
     }
